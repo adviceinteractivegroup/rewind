@@ -8,7 +8,11 @@
  *   direction 'outbound' — a public staff reply; emailed to the requester
  *   direction 'note'     — internal note, never emailed (is_internal = 1)
  *
- * Table: support_ticket_messages (see ~/advice/docs/support-desk-ddl.sql)
+ * Imported messages also carry the external conversation id (idempotency) and
+ * the original HTML body; `body` remains the plain-text version the Wall reads.
+ *
+ * Table: support_ticket_messages (see ~/advice/docs/support-desk-ddl.sql and
+ * support-desk-archive-ddl.sql)
  */
 module.exports = {
   connection: 'mysql',
@@ -28,6 +32,11 @@ module.exports = {
       columnName: 'ticket_id',
       required: true,
     },
+    // Conversation id in the external system (unique per ticket).
+    externalId: {
+      type: 'string',
+      columnName: 'external_id',
+    },
     direction: {
       type: 'string',
       defaultsTo: 'inbound',
@@ -44,6 +53,11 @@ module.exports = {
     body: {
       type: 'text',
       required: true,
+    },
+    // Original HTML body for imported messages (body stays plain text).
+    bodyHtml: {
+      type: 'text',
+      columnName: 'body_html',
     },
     isInternal: {
       type: 'boolean',
