@@ -26,6 +26,24 @@ module.exports = {
       columnName: 'project_id',
       required: true,
     },
+    // Archive linkage (imported Freshdesk solutions); native articles null.
+    externalSource: {
+      type: 'string',
+      columnName: 'external_source',
+    },
+    externalId: {
+      type: 'string',
+      columnName: 'external_id',
+    },
+    // Freshdesk category ("General", "BubbleLife", …).
+    section: {
+      type: 'string',
+      columnName: 'section_name',
+    },
+    // Freshdesk folder ("FAQ", "Business Information", …).
+    folder: {
+      type: 'string',
+    },
     categoryId: {
       type: 'integer',
       columnName: 'category_id',
@@ -43,6 +61,11 @@ module.exports = {
     body: {
       type: 'text',
       required: true,
+    },
+    // Original HTML, when the article was imported.
+    bodyHtml: {
+      type: 'text',
+      columnName: 'body_html',
     },
     // comma separated
     tags: {
