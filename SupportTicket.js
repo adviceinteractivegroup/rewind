@@ -123,6 +123,12 @@ module.exports = {
       type: 'datetime',
       columnName: 'imported_at',
     },
+    // Random token carried in the Reply-To address so inbound replies can be
+    // matched to this ticket (support+<token>@reply.advicelocal.com).
+    emailToken: {
+      type: 'string',
+      columnName: 'email_token',
+    },
     lastMessageAt: {
       type: 'datetime',
       columnName: 'last_message_at',

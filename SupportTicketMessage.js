@@ -37,6 +37,12 @@ module.exports = {
       type: 'string',
       columnName: 'external_id',
     },
+    // RFC Message-ID of an inbound email (unique — SES retries must not append
+    // the same reply twice).
+    emailMessageId: {
+      type: 'string',
+      columnName: 'email_message_id',
+    },
     direction: {
       type: 'string',
       defaultsTo: 'inbound',

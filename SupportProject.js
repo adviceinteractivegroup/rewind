@@ -93,6 +93,13 @@ module.exports = {
     signature: {
       type: 'string',
     },
+    // Send this desk's notifications through SES for real (the Wall used to
+    // run dry-run globally via SUPPORT_EMAIL_LIVE; now each desk opts in).
+    emailLive: {
+      type: 'boolean',
+      columnName: 'email_live',
+      defaultsTo: false,
+    },
     createdAt: {
       type: 'datetime',
       columnName: 'created_at',
